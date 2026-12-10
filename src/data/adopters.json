@@ -440,5 +440,30 @@
     "nameZh": "微店",
     "logo": "/img/adopters/weidian.png",
     "website": "https://www.weidian.com/"
+  },
+  {
+    "name": "ZYT",
+    "nameZh": "卓驭科技",
+    "logo": "/img/adopters/zyt.png",
+    "logoZh": "/img/adopters/zyt-zh.svg",
+    "website": "https://www.zyt.com/"
+  },
+  {
+    "name": "Cloudeka",
+    "nameZh": "Cloudeka",
+    "logo": "/img/adopters/cloudeka.svg",
+    "website": "https://www.cloudeka.id/"
+  },
+  {
+    "name": "Bank of Ningbo",
+    "nameZh": "宁波银行",
+    "logo": "/img/adopters/bank-of-ningbo.png",
+    "website": "https://www.nbcb.com.cn/"
+  },
+  {
+    "name": "Todea",
+    "nameZh": "Todea",
+    "logo": "/img/adopters/todea.png",
+    "website": "https://todea.co.kr"
   }
 ]

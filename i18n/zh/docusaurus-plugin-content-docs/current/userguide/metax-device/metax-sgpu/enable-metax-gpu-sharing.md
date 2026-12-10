@@ -21,7 +21,7 @@ translated: true
 ### 开启复用沐曦设备
 
 - 部署 MetaX GPU Operator (联系你的设备提供方获取)
-- 根据 README.md 部署 HAMi
+- 按[在线安装指南](../../../installation/online-installation.md)部署 HAMi。HAMi 侧配置使用 [Chart values 参数表](https://github.com/Project-HAMi/HAMi/blob/master/charts/hami/README.md)中的 `devices.metax.*`，资源名称需与单独部署的厂商插件保持一致。
 
 ### 运行沐曦任务
 
@@ -47,6 +47,6 @@ spec:
 
 :::note
 
-你可以在 [examples 文件夹](https://github.com/Project-HAMi/HAMi/tree/release-v2.6/examples/metax/sgpu)中找到更多示例。
+你可以在 [examples 文件夹](https://github.com/Project-HAMi/HAMi/tree/master/examples/metax/sgpu)中找到更多示例。
 
 :::

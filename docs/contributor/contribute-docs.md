@@ -101,6 +101,8 @@ Every new document must be added to `sidebars.js` to appear in navigation. Find 
 }
 ```
 
+For a vendor guide, add the page name to the appropriate `vendorPages(...)` or `vendorExamples(...)` entry. For a new vendor, add `vendorCategory(...)` with a unique key to `vendors`.
+
 If you are unsure which category fits, mention it in the PR and a maintainer will help.
 
 ### 4. Add a Chinese translation (optional)
@@ -149,18 +151,31 @@ Store images under `/static/img/docs/` using language-aware subdirectories:
 Reference images with absolute paths from the site root:
 
 ```md
-![Architecture diagram](/img/docs/common/architecture/hami-arch.png) ![WebUI Overview](/img/docs/en/userguide/webui-overview.png)
+![Architecture diagram](/img/docs/common/developers/hami-core-design/hami-arch.png) ![WebUI Overview](/img/docs/en/userguide/webui-overview.png)
 ```
 
 Use descriptive alt text. Do not link to external images - host them in the repository.
 
 ## Writing Style
 
-The following rules apply to all documentation on this site.
+These rules apply to every page on this site: docs, tutorials, blog posts and translations. A PR that breaks them is not merged.
+
+**Written by a person:**
+
+- A person writes every sentence. Do not paste text from an AI tool, and do not fill in an AI-generated outline or template.
+- No AI-generated images, diagrams or illustrations. Colors, fonts and diagrams follow the [brand guide](https://github.com/Project-HAMi/website/blob/master/BRAND.md).
+
+**One place for each fact:**
+
+- Each piece of information lives on one page only. Other pages link to it instead of repeating it.
+- This site is where HAMi is documented. Do not add explanations to READMEs or docs in other repositories. Add them here and link to them.
+- Explain each technology on its own, for example HAMi and DRA, or Kai and Volcano. Do not blend two of them into one explanation.
+
+<!-- content-rules: off -->
 
 **Language and tone:**
 
-- Short, direct sentences
+- Simple words and short, direct sentences
 - Active voice
 - Casual but professional - write like a developer explaining something to another developer
 - No filler words: "simply", "just", "Note that", "It's worth noting", "Please note"
@@ -180,18 +195,40 @@ The following rules apply to all documentation on this site.
 - Do not use: "innovative", "seamless", "robust", "powerful", "cutting-edge", "state-of-the-art"
 - Do not use: "streamline", "leverage", "intuitive", "comprehensive"
 - Do not use: "In conclusion,", "In summary,", "To summarize,"
+- Do not use: "delve", "dive into", "unleash", "empower", "game-changer", "in today's", "ever-evolving", "whether you're", "look no further", "key takeaways"
+
+### How the Rules Are Checked
+
+The Content Rules check runs on every PR. It looks only at the lines the PR adds and skips code blocks:
+
+- The PR description must have the three content declarations from the PR template checked.
+- English pages must not use the words listed under "Avoid marketing language", "It's worth noting", "Please note" or em-dashes. No page may contain emoji.
+- An English paragraph in `docs/` or `tutorials/` must not already exist on another page.
+- Chinese pages under `i18n/zh/` must use Simplified Chinese, never Traditional characters.
+- CSS, SVG, JavaScript and mermaid must use only the colors and fonts listed in the brand guide.
+- New images must not carry metadata that marks them as AI-generated.
+
+<!-- content-rules: on -->
+
+A check cannot prove who wrote a sentence, so reviewers still read every change. If a flagged line is correct, for example a quote, put `<!-- content-rules: allow -->` on that line or the line above, and say why in the PR. For a longer block, wrap it in `<!-- content-rules: off -->` and `<!-- content-rules: on -->`. The check accepts a new exception only after a maintainer adds the `content-rules-exception` label to the PR.
+
+Run the check locally before pushing:
+
+```bash
+npm run check:content
+```
 
 ## Versioning
 
-HAMi docs are versioned alongside each release:
+HAMi docs are versioned alongside each release. In the examples below, `X.Y.Z` is the latest release and `A.B.C` is an older release:
 
 | Location                         | Version                 | URL              |
 | -------------------------------- | ----------------------- | ---------------- |
 | `docs/`                          | dev / next (unreleased) | `/docs/next/*`   |
-| `versioned_docs/version-v2.9.0/` | v2.9.0 (latest stable)  | `/docs/*`        |
-| `versioned_docs/version-v2.8.0/` | v2.8.0                  | `/docs/v2.8.0/*` |
+| `versioned_docs/version-vX.Y.Z/` | latest stable release   | `/docs/*`        |
+| `versioned_docs/version-vA.B.C/` | older release           | `/docs/vA.B.C/*` |
 
-> The `docs/` directory is the **unreleased dev version** (served at `/docs/next`), **not** the "current/latest stable release". The latest stable release is the first entry in `versions.json` (currently v2.9.0), served at `/docs`. Editing `docs/` only affects the next release.
+> The `docs/` directory is the **unreleased dev version** (served at `/docs/next`), **not** the "current/latest stable release". The latest stable release is the first entry in `versions.json`, served at `/docs`. Editing `docs/` only affects the next release.
 
 **Contribute to `docs/`** for changes that apply to the next release. These are the files most contributors should edit.
 

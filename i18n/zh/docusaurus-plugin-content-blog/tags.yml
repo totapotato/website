@@ -13,6 +13,12 @@
 "CNCF":
   label: "CNCF"
   permalink: "/cncf"
+"ContainerDays":
+  label: "ContainerDays"
+  permalink: "/container-days"
+"Descheduler":
+  label: "Descheduler"
+  permalink: "/descheduler"
 "DRA":
   label: "DRA"
   permalink: "/dra"
@@ -58,6 +64,12 @@
 "Japan":
   label: "Japan"
   permalink: "/japan"
+"China":
+  label: "China"
+  permalink: "/china"
+"Singapore":
+  label: "Singapore"
+  permalink: "/singapore"
 "KAI Scheduler":
   label: "KAI Scheduler"
   permalink: "/kai-scheduler"
@@ -82,6 +94,21 @@
 "NVIDIA":
   label: "NVIDIA"
   permalink: "/nvidia"
+"Volcano":
+  label: "Volcano"
+  permalink: "/volcano"
+"Ascend":
+  label: "Ascend"
+  permalink: "/ascend"
+"vNPU":
+  label: "vNPU"
+  permalink: "/v-npu"
+"软切分":
+  label: "软切分"
+  permalink: "/soft-slicing"
+"NPU 共享":
+  label: "NPU 共享"
+  permalink: "/npu-sharing"
 "Release":
   label: "Release"
   permalink: "/release"
